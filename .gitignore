@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/src/
+!/languages/
+!/build
+!/logo.png
+!/README.md
+.DS_Store
