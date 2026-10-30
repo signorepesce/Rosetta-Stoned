@@ -1,0 +1,4 @@
+id=text
+name=Plain Text
+extensions=txt text log out
+filenames=LICENSE COPYING AUTHORS

@@ -1,0 +1,771 @@
+std	F	abs	int abs(int n)	absolute value <cstdlib>	
+std	F	accumulate	T accumulate(InputIt first, InputIt last, T init)	sum of init and all elements <numeric>	
+std	F	advance	void advance(InputIt &it, Distance n)	move an iterator by n <iterator>	
+std	F	all_of	bool all_of(InputIt first, InputIt last, UnaryPred p)	p holds for all elements <algorithm>	
+std	T	any	class any	type-erased single value <any>	
+std	F	any_of	bool any_of(InputIt first, InputIt last, UnaryPred p)	p holds for some element <algorithm>	
+std	T	array	template <class T, size_t N> struct array	fixed-size contiguous array <array>	
+std	F	async	future<R> async(launch policy, F &&f, Args &&...args)	run a function asynchronously <future>	
+std	T	atomic	template <class T> struct atomic	atomic value <atomic>	
+std	F	back_inserter	back_insert_iterator<C> back_inserter(C &c)	iterator that calls push_back <iterator>	
+std	F	begin	auto begin(C &c)	iterator to the beginning <iterator>	
+std	F	binary_search	bool binary_search(ForwardIt first, ForwardIt last, const T &value)	value exists in sorted range <algorithm>	
+std	F	bind	auto bind(F &&f, Args &&...args)	bind arguments to a function <functional>	
+std	T	bitset	template <size_t N> class bitset	fixed-size sequence of bits <bitset>	
+std	T	byte	enum class byte : unsigned char	raw byte <cstddef>	
+std	F	ceil	double ceil(double x)	smallest integer not less than x <cmath>	
+std	V	cerr	ostream cerr	standard error stream (unbuffered) <iostream>	
+std	T	chrono	namespace chrono	time library <chrono>	
+std	V	cin	istream cin	standard input stream <iostream>	
+std	F	clamp	const T &clamp(const T &v, const T &lo, const T &hi)	clamp v between lo and hi <algorithm>	
+std	V	clog	ostream clog	standard log stream <iostream>	
+std	T	condition_variable	class condition_variable	wait for a condition <condition_variable>	
+std	F	copy	OutputIt copy(InputIt first, InputIt last, OutputIt d_first)	copy a range <algorithm>	
+std	F	copy_if	OutputIt copy_if(InputIt first, InputIt last, OutputIt d_first, UnaryPred p)	copy elements satisfying p <algorithm>	
+std	F	copy_n	OutputIt copy_n(InputIt first, Size count, OutputIt result)	copy count elements <algorithm>	
+std	F	count	size_t count(InputIt first, InputIt last, const T &value)	number of elements equal to value <algorithm>	
+std	F	count_if	size_t count_if(InputIt first, InputIt last, UnaryPred p)	number of elements satisfying p <algorithm>	
+std	V	cout	ostream cout	standard output stream <iostream>	
+std	T	deque	template <class T> class deque	double-ended queue <deque>	
+std	F	distance	ptrdiff_t distance(InputIt first, InputIt last)	number of steps between iterators <iterator>	
+std	F	dynamic_pointer_cast	shared_ptr<T> dynamic_pointer_cast(const shared_ptr<U> &r)	dynamic_cast for shared_ptr <memory>	
+std	F	end	auto end(C &c)	iterator past the end <iterator>	
+std	F	endl	ostream &endl(ostream &os)	write newline and flush <ostream>	
+std	F	equal	bool equal(InputIt1 first1, InputIt1 last1, InputIt2 first2)	two ranges are equal <algorithm>	
+std	F	equal_range	pair<ForwardIt, ForwardIt> equal_range(ForwardIt first, ForwardIt last, const T &value)	range of elements equal to value <algorithm>	
+std	T	exception	class exception	base class of standard exceptions <exception>	
+std	F	exchange	T exchange(T &obj, U &&new_value)	replace and return the old value <utility>	
+std	F	exit	void exit(int status)	terminate the program <cstdlib>	
+std	T	filesystem	namespace filesystem	filesystem library <filesystem>	
+std	F	fill	void fill(ForwardIt first, ForwardIt last, const T &value)	assign value to every element <algorithm>	
+std	F	fill_n	OutputIt fill_n(OutputIt first, Size count, const T &value)	assign value to count elements <algorithm>	
+std	F	find	InputIt find(InputIt first, InputIt last, const T &value)	first element equal to value <algorithm>	
+std	F	find_if	InputIt find_if(InputIt first, InputIt last, UnaryPred p)	first element satisfying p <algorithm>	
+std	F	find_if_not	InputIt find_if_not(InputIt first, InputIt last, UnaryPred p)	first element not satisfying p <algorithm>	
+std	F	floor	double floor(double x)	largest integer not greater than x <cmath>	
+std	F	flush	ostream &flush(ostream &os)	flush the stream <ostream>	
+std	F	for_each	UnaryFunc for_each(InputIt first, InputIt last, UnaryFunc f)	apply f to each element <algorithm>	
+std	F	format	string format(format_string<Args...> fmt, Args &&...args)	format arguments into a string <format>	
+std	F	forward	T &&forward(remove_reference_t<T> &t)	perfect forwarding <utility>	
+std	T	forward_list	template <class T> class forward_list	singly-linked list <forward_list>	
+std	T	fstream	class fstream	file stream <fstream>	
+std	T	function	template <class R, class... Args> class function<R(Args...)>	polymorphic function wrapper <functional>	
+std	T	future	template <class T> class future	result of an asynchronous operation <future>	
+std	F	gcd	common_type_t<M, N> gcd(M m, N n)	greatest common divisor <numeric>	
+std	F	generate	void generate(ForwardIt first, ForwardIt last, Generator g)	assign results of g() <algorithm>	
+std	F	get	T &get(tuple<Types...> &t)	access a tuple or variant element <tuple>	
+std	F	getline	istream &getline(istream &is, string &str, char delim = '\n')	read a line into a string <string>	
+std	T	greater	template <class T = void> struct greater	function object for x > y <functional>	
+std	T	hash	template <class T> struct hash	hash function object <functional>	
+std	F	holds_alternative	bool holds_alternative(const variant<Types...> &v)	variant holds alternative T <variant>	
+std	F	hypot	double hypot(double x, double y)	sqrt(x*x + y*y) <cmath>	
+std	T	ifstream	class ifstream	input file stream <fstream>	
+std	T	initializer_list	template <class E> class initializer_list	brace-enclosed list of values <initializer_list>	
+std	F	inner_product	T inner_product(InputIt1 first1, InputIt1 last1, InputIt2 first2, T init)	dot product <numeric>	
+std	T	invalid_argument	class invalid_argument	invalid argument error <stdexcept>	
+std	F	iota	void iota(ForwardIt first, ForwardIt last, T value)	fill with value, value+1, ... <numeric>	
+std	F	is_sorted	bool is_sorted(ForwardIt first, ForwardIt last)	range is sorted <algorithm>	
+std	T	istream	class istream	input stream <istream>	
+std	T	istringstream	class istringstream	input string stream <sstream>	
+std	T	jthread	class jthread	joining, stoppable thread <thread>	
+std	F	lcm	common_type_t<M, N> lcm(M m, N n)	least common multiple <numeric>	
+std	T	less	template <class T = void> struct less	function object for x < y <functional>	
+std	T	list	template <class T> class list	doubly-linked list <list>	
+std	T	lock_guard	template <class Mutex> class lock_guard	scoped mutex lock <mutex>	
+std	T	logic_error	class logic_error	error in program logic <stdexcept>	
+std	F	lower_bound	ForwardIt lower_bound(ForwardIt first, ForwardIt last, const T &value)	first element not less than value <algorithm>	
+std	F	make_heap	void make_heap(RandomIt first, RandomIt last)	build a max heap <algorithm>	
+std	F	make_optional	optional<T> make_optional(T &&value)	create an optional <optional>	
+std	F	make_pair	pair<T1, T2> make_pair(T1 &&a, T2 &&b)	create a pair <utility>	
+std	F	make_shared	shared_ptr<T> make_shared(Args &&...args)	create a shared_ptr <memory>	
+std	F	make_tuple	tuple<Types...> make_tuple(Types &&...args)	create a tuple <tuple>	
+std	F	make_unique	unique_ptr<T> make_unique(Args &&...args)	create a unique_ptr <memory>	
+std	T	map	template <class Key, class T, class Compare = less<Key>> class map	sorted key-value container (red-black tree) <map>	
+std	F	max	const T &max(const T &a, const T &b)	larger of two values <algorithm>	
+std	F	max_element	ForwardIt max_element(ForwardIt first, ForwardIt last)	largest element <algorithm>	
+std	F	merge	OutputIt merge(InputIt1 first1, InputIt1 last1, InputIt2 first2, InputIt2 last2, OutputIt d_first)	merge two sorted ranges <algorithm>	
+std	F	min	const T &min(const T &a, const T &b)	smaller of two values <algorithm>	
+std	F	min_element	ForwardIt min_element(ForwardIt first, ForwardIt last)	smallest element <algorithm>	
+std	F	minmax	pair<const T &, const T &> minmax(const T &a, const T &b)	smaller and larger of two values <algorithm>	
+std	F	mismatch	pair<InputIt1, InputIt2> mismatch(InputIt1 first1, InputIt1 last1, InputIt2 first2)	first position where ranges differ <algorithm>	
+std	F	move	remove_reference_t<T> &&move(T &&t)	cast to an rvalue reference <utility>	
+std	T	mt19937	class mt19937	32-bit Mersenne Twister engine <random>	
+std	T	multimap	template <class Key, class T> class multimap	sorted key-value pairs, duplicate keys allowed <map>	
+std	T	multiset	template <class Key> class multiset	sorted keys, duplicates allowed <set>	
+std	T	mutex	class mutex	mutual exclusion lock <mutex>	
+std	F	next	InputIt next(InputIt it, ptrdiff_t n = 1)	iterator n steps ahead <iterator>	
+std	F	next_permutation	bool next_permutation(BidirIt first, BidirIt last)	next lexicographic permutation <algorithm>	
+std	F	none_of	bool none_of(InputIt first, InputIt last, UnaryPred p)	p holds for no element <algorithm>	
+std	F	nth_element	void nth_element(RandomIt first, RandomIt nth, RandomIt last)	partially sort so nth is in place <algorithm>	
+std	T	nullptr_t	typedef decltype(nullptr) nullptr_t	type of nullptr <cstddef>	
+std	T	numeric_limits	template <class T> class numeric_limits	properties of arithmetic types <limits>	
+std	T	ofstream	class ofstream	output file stream <fstream>	
+std	T	optional	template <class T> class optional	value that may or may not be present <optional>	
+std	T	ostream	class ostream	output stream <ostream>	
+std	T	ostringstream	class ostringstream	output string stream <sstream>	
+std	T	out_of_range	class out_of_range	argument out of range error <stdexcept>	
+std	T	pair	template <class T1, class T2> struct pair	two values: first, second <utility>	
+std	F	partial_sort	void partial_sort(RandomIt first, RandomIt middle, RandomIt last)	sort the first part of a range <algorithm>	
+std	F	partial_sum	OutputIt partial_sum(InputIt first, InputIt last, OutputIt d_first)	running sums <numeric>	
+std	F	pop_heap	void pop_heap(RandomIt first, RandomIt last)	move the largest element to the end <algorithm>	
+std	F	pow	double pow(double base, double exp)	base raised to exp <cmath>	
+std	F	prev	BidirIt prev(BidirIt it, ptrdiff_t n = 1)	iterator n steps back <iterator>	
+std	F	prev_permutation	bool prev_permutation(BidirIt first, BidirIt last)	previous lexicographic permutation <algorithm>	
+std	F	print	void print(format_string<Args...> fmt, Args &&...args)	formatted output to stdout <print>	
+std	F	printf	int printf(const char *format, ...)	formatted output <cstdio>	
+std	F	println	void println(format_string<Args...> fmt, Args &&...args)	formatted output and newline <print>	
+std	T	priority_queue	template <class T, class Container = vector<T>, class Compare = less<T>> class priority_queue	heap adaptor, largest first <queue>	
+std	T	promise	template <class T> class promise	provides the value of a future <future>	
+std	F	push_heap	void push_heap(RandomIt first, RandomIt last)	add the last element to a heap <algorithm>	
+std	T	queue	template <class T, class Container = deque<T>> class queue	FIFO adaptor <queue>	
+std	T	random_device	class random_device	non-deterministic random number generator <random>	
+std	T	recursive_mutex	class recursive_mutex	mutex that one thread may lock repeatedly <mutex>	
+std	F	reduce	T reduce(InputIt first, InputIt last, T init)	unordered sum <numeric>	
+std	F	ref	reference_wrapper<T> ref(T &t)	wrap a reference <functional>	
+std	T	reference_wrapper	template <class T> class reference_wrapper	copyable reference <functional>	
+std	T	regex	class regex	regular expression <regex>	
+std	F	remove	ForwardIt remove(ForwardIt first, ForwardIt last, const T &value)	move away elements equal to value <algorithm>	
+std	F	remove_if	ForwardIt remove_if(ForwardIt first, ForwardIt last, UnaryPred p)	move away elements satisfying p <algorithm>	
+std	F	replace	void replace(ForwardIt first, ForwardIt last, const T &old_value, const T &new_value)	replace values <algorithm>	
+std	F	reverse	void reverse(BidirIt first, BidirIt last)	reverse a range <algorithm>	
+std	F	rotate	ForwardIt rotate(ForwardIt first, ForwardIt middle, ForwardIt last)	rotate a range <algorithm>	
+std	F	round	double round(double x)	nearest integer, halfway away from zero <cmath>	
+std	T	runtime_error	class runtime_error	error detectable only at run time <stdexcept>	
+std	T	scoped_lock	template <class... Mutexes> class scoped_lock	deadlock-free lock of several mutexes <mutex>	
+std	F	search	ForwardIt1 search(ForwardIt1 first, ForwardIt1 last, ForwardIt2 s_first, ForwardIt2 s_last)	find a subsequence <algorithm>	
+std	T	set	template <class Key, class Compare = less<Key>> class set	sorted unique keys <set>	
+std	T	shared_mutex	class shared_mutex	reader-writer lock <shared_mutex>	
+std	T	shared_ptr	template <class T> class shared_ptr	reference-counted smart pointer <memory>	
+std	F	shuffle	void shuffle(RandomIt first, RandomIt last, URBG &&g)	randomly reorder a range <algorithm>	
+std	F	size	auto size(const C &c)	number of elements <iterator>	
+std	T	size_t	typedef unsigned long size_t	unsigned size type <cstddef>	
+std	T	smatch	class smatch	match results for std::string <regex>	
+std	F	sort	void sort(RandomIt first, RandomIt last, Compare comp)	sort a range <algorithm>	
+std	T	span	template <class T, size_t Extent = dynamic_extent> class span	non-owning view of contiguous objects <span>	
+std	F	sqrt	double sqrt(double x)	square root <cmath>	
+std	F	stable_sort	void stable_sort(RandomIt first, RandomIt last, Compare comp)	sort, keeping equal elements in order <algorithm>	
+std	T	stack	template <class T, class Container = deque<T>> class stack	LIFO adaptor <stack>	
+std	F	static_pointer_cast	shared_ptr<T> static_pointer_cast(const shared_ptr<U> &r)	static_cast for shared_ptr <memory>	
+std	F	stod	double stod(const string &str, size_t *pos = nullptr)	string to double <string>	
+std	F	stof	float stof(const string &str, size_t *pos = nullptr)	string to float <string>	
+std	F	stoi	int stoi(const string &str, size_t *pos = nullptr, int base = 10)	string to int <string>	
+std	F	stol	long stol(const string &str, size_t *pos = nullptr, int base = 10)	string to long <string>	
+std	F	stoll	long long stoll(const string &str, size_t *pos = nullptr, int base = 10)	string to long long <string>	
+std	F	stoul	unsigned long stoul(const string &str, size_t *pos = nullptr, int base = 10)	string to unsigned long <string>	
+std	T	string	class string	std::basic_string<char> <string>	
+std	T	string_view	class string_view	non-owning view of a character sequence <string_view>	
+std	T	stringstream	class stringstream	string-based stream <sstream>	
+std	F	swap	void swap(T &a, T &b)	exchange two values <utility>	
+std	T	thread	class thread	thread of execution <thread>	
+std	F	tie	tuple<Types &...> tie(Types &...args)	tuple of references, for unpacking <tuple>	
+std	F	to_string	string to_string(int value)	convert a number to string <string>	
+std	F	transform	OutputIt transform(InputIt first, InputIt last, OutputIt d_first, UnaryOp op)	apply op and store results <algorithm>	
+std	T	tuple	template <class... Types> class tuple	fixed-size heterogeneous collection <tuple>	
+std	T	uniform_int_distribution	template <class IntType = int> class uniform_int_distribution	uniform integer distribution <random>	
+std	T	uniform_real_distribution	template <class RealType = double> class uniform_real_distribution	uniform real distribution <random>	
+std	F	unique	ForwardIt unique(ForwardIt first, ForwardIt last)	remove consecutive duplicates <algorithm>	
+std	T	unique_lock	template <class Mutex> class unique_lock	movable scoped mutex lock <mutex>	
+std	T	unique_ptr	template <class T, class Deleter = default_delete<T>> class unique_ptr	sole-ownership smart pointer <memory>	
+std	T	unordered_map	template <class Key, class T, class Hash = hash<Key>> class unordered_map	hash table of key-value pairs <unordered_map>	
+std	T	unordered_set	template <class Key, class Hash = hash<Key>> class unordered_set	hash set of unique keys <unordered_set>	
+std	F	upper_bound	ForwardIt upper_bound(ForwardIt first, ForwardIt last, const T &value)	first element greater than value <algorithm>	
+std	T	variant	template <class... Types> class variant	type-safe union <variant>	
+std	T	vector	template <class T, class Alloc = allocator<T>> class vector	dynamic contiguous array <vector>	
+std	F	visit	R visit(Visitor &&vis, Variants &&...vars)	call vis with the active alternative <variant>	
+std	T	weak_ptr	template <class T> class weak_ptr	non-owning reference to a shared_ptr <memory>	
+std::array	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::array	F	at	reference at(size_type pos)	element with bounds checking	
+std::array	F	back	reference back()	last element	
+std::array	F	begin	iterator begin()	iterator to the first element	
+std::array	F	capacity	size_type capacity() const	number of elements that fit without reallocating	
+std::array	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::array	F	cend	const_iterator cend() const	const iterator past the last element	
+std::array	F	clear	void clear()	remove all elements	
+std::array	F	data	T *data()	pointer to the underlying array	
+std::array	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::array	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::array	F	empty	bool empty() const	true if there are no elements	
+std::array	F	end	iterator end()	iterator past the last element	
+std::array	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::array	F	fill	void fill(const T &value)	assign value to all elements	
+std::array	F	front	reference front()	first element	
+std::array	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::array	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::array	F	pop_back	void pop_back()	remove the last element	
+std::array	F	push_back	void push_back(const T &value)	append an element	
+std::array	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::array	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::array	F	reserve	void reserve(size_type new_cap)	reserve storage	
+std::array	F	resize	void resize(size_type count)	change the number of elements	
+std::array	F	shrink_to_fit	void shrink_to_fit()	release unused capacity	
+std::array	F	size	size_type size() const	number of elements	
+std::array	F	swap	void swap(container &other)	exchange contents	
+std::atomic	F	compare_exchange_strong	bool compare_exchange_strong(T &expected, T desired)	atomic compare-and-swap	
+std::atomic	F	compare_exchange_weak	bool compare_exchange_weak(T &expected, T desired)	compare-and-swap, may fail spuriously	
+std::atomic	F	exchange	T exchange(T desired)	replace and return the old value	
+std::atomic	F	fetch_add	T fetch_add(T arg)	add and return the old value	
+std::atomic	F	fetch_sub	T fetch_sub(T arg)	subtract and return the old value	
+std::atomic	F	load	T load(memory_order order = seq_cst) const	read the value	
+std::atomic	F	store	void store(T desired, memory_order order = seq_cst)	write the value	
+std::bitset	F	all	bool all() const	all bits are set	
+std::bitset	F	any	bool any() const	some bit is set	
+std::bitset	F	count	size_t count() const	number of set bits	
+std::bitset	F	flip	bitset &flip(size_t pos)	toggle a bit	
+std::bitset	F	none	bool none() const	no bit is set	
+std::bitset	F	reset	bitset &reset(size_t pos)	clear a bit	
+std::bitset	F	set	bitset &set(size_t pos, bool value = true)	set a bit	
+std::bitset	F	test	bool test(size_t pos) const	value of a bit	
+std::bitset	F	to_string	string to_string() const	bits as a string of 0 and 1	
+std::chrono	T	duration	template <class Rep, class Period> class duration	time interval <chrono>	
+std::chrono	F	duration_cast	ToDuration duration_cast(const duration<Rep, Period> &d)	convert a duration <chrono>	
+std::chrono	T	high_resolution_clock	class high_resolution_clock	clock with the shortest tick <chrono>	
+std::chrono	T	microseconds	typedef duration<int64_t, micro> microseconds	duration in microseconds <chrono>	
+std::chrono	T	milliseconds	typedef duration<int64_t, milli> milliseconds	duration in milliseconds <chrono>	
+std::chrono	T	nanoseconds	typedef duration<int64_t, nano> nanoseconds	duration in nanoseconds <chrono>	
+std::chrono	T	seconds	typedef duration<int64_t> seconds	duration in seconds <chrono>	
+std::chrono	T	steady_clock	class steady_clock	monotonic clock <chrono>	
+std::chrono	T	system_clock	class system_clock	wall clock <chrono>	
+std::condition_variable	F	notify_all	void notify_all()	wake all waiting threads	
+std::condition_variable	F	notify_one	void notify_one()	wake one waiting thread	
+std::condition_variable	F	wait	void wait(unique_lock<mutex> &lock, Pred pred)	block until notified and pred is true	
+std::condition_variable	F	wait_for	bool wait_for(unique_lock<mutex> &lock, const duration &d, Pred pred)	wait with a timeout	
+std::deque	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::deque	F	at	reference at(size_type pos)	element with bounds checking	
+std::deque	F	back	reference back()	last element	
+std::deque	F	begin	iterator begin()	iterator to the first element	
+std::deque	F	capacity	size_type capacity() const	number of elements that fit without reallocating	
+std::deque	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::deque	F	cend	const_iterator cend() const	const iterator past the last element	
+std::deque	F	clear	void clear()	remove all elements	
+std::deque	F	data	T *data()	pointer to the underlying array	
+std::deque	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::deque	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::deque	F	emplace_front	reference emplace_front(Args &&...args)	construct at the beginning	
+std::deque	F	empty	bool empty() const	true if there are no elements	
+std::deque	F	end	iterator end()	iterator past the last element	
+std::deque	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::deque	F	front	reference front()	first element	
+std::deque	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::deque	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::deque	F	pop_back	void pop_back()	remove the last element	
+std::deque	F	pop_front	void pop_front()	remove the first element	
+std::deque	F	push_back	void push_back(const T &value)	append an element	
+std::deque	F	push_front	void push_front(const T &value)	insert at the beginning	
+std::deque	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::deque	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::deque	F	reserve	void reserve(size_type new_cap)	reserve storage	
+std::deque	F	resize	void resize(size_type count)	change the number of elements	
+std::deque	F	shrink_to_fit	void shrink_to_fit()	release unused capacity	
+std::deque	F	size	size_type size() const	number of elements	
+std::deque	F	swap	void swap(container &other)	exchange contents	
+std::duration	F	count	rep count() const	number of ticks	
+std::filesystem	F	absolute	path absolute(const path &p)	absolute path <filesystem>	
+std::filesystem	F	canonical	path canonical(const path &p)	absolute path with no symlinks or dots <filesystem>	
+std::filesystem	F	copy_file	bool copy_file(const path &from, const path &to)	copy a file <filesystem>	
+std::filesystem	F	create_directories	bool create_directories(const path &p)	create a directory and parents <filesystem>	
+std::filesystem	F	create_directory	bool create_directory(const path &p)	create a directory <filesystem>	
+std::filesystem	F	current_path	path current_path()	current working directory <filesystem>	
+std::filesystem	T	directory_iterator	class directory_iterator	iterate a directory <filesystem>	
+std::filesystem	F	exists	bool exists(const path &p)	path exists <filesystem>	
+std::filesystem	F	file_size	uintmax_t file_size(const path &p)	size of a file <filesystem>	
+std::filesystem	F	is_directory	bool is_directory(const path &p)	path is a directory <filesystem>	
+std::filesystem	F	is_regular_file	bool is_regular_file(const path &p)	path is a regular file <filesystem>	
+std::filesystem	T	path	class path	filesystem path <filesystem>	
+std::filesystem	T	recursive_directory_iterator	class recursive_directory_iterator	iterate a directory tree <filesystem>	
+std::filesystem	F	remove	bool remove(const path &p)	delete a file or empty directory <filesystem>	
+std::filesystem	F	remove_all	uintmax_t remove_all(const path &p)	delete recursively <filesystem>	
+std::filesystem	F	rename	void rename(const path &old_p, const path &new_p)	rename or move <filesystem>	
+std::filesystem	F	temp_directory_path	path temp_directory_path()	directory for temporary files <filesystem>	
+std::forward_list	F	emplace_front	reference emplace_front(Args &&...args)	construct at the beginning	
+std::forward_list	F	merge	void merge(list &other)	merge two sorted lists	
+std::forward_list	F	pop_front	void pop_front()	remove the first element	
+std::forward_list	F	push_front	void push_front(const T &value)	insert at the beginning	
+std::forward_list	F	remove	size_type remove(const T &value)	remove elements equal to value	
+std::forward_list	F	remove_if	size_type remove_if(UnaryPred p)	remove elements satisfying p	
+std::forward_list	F	reverse	void reverse()	reverse the order	
+std::forward_list	F	sort	void sort()	sort the elements	
+std::forward_list	F	splice	void splice(const_iterator pos, list &other)	move elements from another list	
+std::forward_list	F	unique	size_type unique()	remove consecutive duplicates	
+std::fstream	F	clear	void clear()	clear the error state	
+std::fstream	F	close	void close()	close the file	
+std::fstream	F	eof	bool eof() const	end of file reached	
+std::fstream	F	fail	bool fail() const	an error has occurred	
+std::fstream	F	flush	ostream &flush()	flush output	
+std::fstream	F	get	int get()	read one character	
+std::fstream	F	good	bool good() const	no error has occurred	
+std::fstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::fstream	F	is_open	bool is_open() const	a file is open	
+std::fstream	F	open	void open(const string &filename, ios_base::openmode mode)	open a file	
+std::fstream	F	peek	int peek()	next character without extracting it	
+std::fstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::fstream	F	put	ostream &put(char ch)	write one character	
+std::fstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::fstream	F	width	streamsize width(streamsize w)	set field width	
+std::fstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::function	F	operator()	R operator()(Args... args) const	invoke the target	
+std::future	F	get	T get()	wait for and return the result	
+std::future	F	valid	bool valid() const	refers to a shared state	
+std::future	F	wait	void wait() const	wait for the result	
+std::high_resolution_clock	F	now	time_point now()	current time	
+std::ifstream	F	clear	void clear()	clear the error state	
+std::ifstream	F	close	void close()	close the file	
+std::ifstream	F	eof	bool eof() const	end of file reached	
+std::ifstream	F	fail	bool fail() const	an error has occurred	
+std::ifstream	F	flush	ostream &flush()	flush output	
+std::ifstream	F	get	int get()	read one character	
+std::ifstream	F	good	bool good() const	no error has occurred	
+std::ifstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::ifstream	F	is_open	bool is_open() const	a file is open	
+std::ifstream	F	open	void open(const string &filename, ios_base::openmode mode)	open a file	
+std::ifstream	F	peek	int peek()	next character without extracting it	
+std::ifstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::ifstream	F	put	ostream &put(char ch)	write one character	
+std::ifstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::ifstream	F	width	streamsize width(streamsize w)	set field width	
+std::ifstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::istream	F	clear	void clear()	clear the error state	
+std::istream	F	eof	bool eof() const	end of file reached	
+std::istream	F	fail	bool fail() const	an error has occurred	
+std::istream	F	flush	ostream &flush()	flush output	
+std::istream	F	get	int get()	read one character	
+std::istream	F	good	bool good() const	no error has occurred	
+std::istream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::istream	F	peek	int peek()	next character without extracting it	
+std::istream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::istream	F	put	ostream &put(char ch)	write one character	
+std::istream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::istream	F	width	streamsize width(streamsize w)	set field width	
+std::istream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::istringstream	F	clear	void clear()	clear the error state	
+std::istringstream	F	eof	bool eof() const	end of file reached	
+std::istringstream	F	fail	bool fail() const	an error has occurred	
+std::istringstream	F	flush	ostream &flush()	flush output	
+std::istringstream	F	get	int get()	read one character	
+std::istringstream	F	good	bool good() const	no error has occurred	
+std::istringstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::istringstream	F	peek	int peek()	next character without extracting it	
+std::istringstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::istringstream	F	put	ostream &put(char ch)	write one character	
+std::istringstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::istringstream	F	str	string str() const	contents as a string	
+std::istringstream	F	width	streamsize width(streamsize w)	set field width	
+std::istringstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::jthread	F	detach	void detach()	let the thread run independently	
+std::jthread	F	get_id	id get_id() const	thread id	
+std::jthread	F	join	void join()	wait for the thread to finish	
+std::jthread	F	joinable	bool joinable() const	thread can be joined	
+std::list	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::list	F	back	reference back()	last element	
+std::list	F	begin	iterator begin()	iterator to the first element	
+std::list	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::list	F	cend	const_iterator cend() const	const iterator past the last element	
+std::list	F	clear	void clear()	remove all elements	
+std::list	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::list	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::list	F	emplace_front	reference emplace_front(Args &&...args)	construct at the beginning	
+std::list	F	empty	bool empty() const	true if there are no elements	
+std::list	F	end	iterator end()	iterator past the last element	
+std::list	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::list	F	front	reference front()	first element	
+std::list	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::list	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::list	F	merge	void merge(list &other)	merge two sorted lists	
+std::list	F	pop_back	void pop_back()	remove the last element	
+std::list	F	pop_front	void pop_front()	remove the first element	
+std::list	F	push_back	void push_back(const T &value)	append an element	
+std::list	F	push_front	void push_front(const T &value)	insert at the beginning	
+std::list	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::list	F	remove	size_type remove(const T &value)	remove elements equal to value	
+std::list	F	remove_if	size_type remove_if(UnaryPred p)	remove elements satisfying p	
+std::list	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::list	F	resize	void resize(size_type count)	change the number of elements	
+std::list	F	reverse	void reverse()	reverse the order	
+std::list	F	size	size_type size() const	number of elements	
+std::list	F	sort	void sort()	sort the elements	
+std::list	F	splice	void splice(const_iterator pos, list &other)	move elements from another list	
+std::list	F	swap	void swap(container &other)	exchange contents	
+std::list	F	unique	size_type unique()	remove consecutive duplicates	
+std::map	F	at	T &at(const Key &key)	value for key with bounds checking	
+std::map	F	begin	iterator begin()	iterator to the first element	
+std::map	F	clear	void clear()	remove all elements	
+std::map	F	contains	bool contains(const Key &key) const	container has key	
+std::map	F	count	size_type count(const Key &key) const	number of elements with key	
+std::map	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::map	F	empty	bool empty() const	true if there are no elements	
+std::map	F	end	iterator end()	iterator past the last element	
+std::map	F	equal_range	pair<iterator, iterator> equal_range(const Key &key)	range of elements with key	
+std::map	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::map	F	extract	node_type extract(const Key &key)	unlink a node	
+std::map	F	find	iterator find(const Key &key)	element with key, or end()	
+std::map	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::map	F	insert_or_assign	pair<iterator, bool> insert_or_assign(const Key &k, M &&obj)	insert or replace the value	
+std::map	F	lower_bound	iterator lower_bound(const Key &key)	first element not less than key	
+std::map	F	merge	void merge(container &source)	splice nodes from another container	
+std::map	F	size	size_type size() const	number of elements	
+std::map	F	swap	void swap(container &other)	exchange contents	
+std::map	F	try_emplace	pair<iterator, bool> try_emplace(const Key &k, Args &&...args)	insert if the key does not exist	
+std::map	F	upper_bound	iterator upper_bound(const Key &key)	first element greater than key	
+std::microseconds	F	count	rep count() const	number of ticks	
+std::milliseconds	F	count	rep count() const	number of ticks	
+std::multimap	F	begin	iterator begin()	iterator to the first element	
+std::multimap	F	clear	void clear()	remove all elements	
+std::multimap	F	contains	bool contains(const Key &key) const	container has key	
+std::multimap	F	count	size_type count(const Key &key) const	number of elements with key	
+std::multimap	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::multimap	F	empty	bool empty() const	true if there are no elements	
+std::multimap	F	end	iterator end()	iterator past the last element	
+std::multimap	F	equal_range	pair<iterator, iterator> equal_range(const Key &key)	range of elements with key	
+std::multimap	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::multimap	F	extract	node_type extract(const Key &key)	unlink a node	
+std::multimap	F	find	iterator find(const Key &key)	element with key, or end()	
+std::multimap	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::multimap	F	lower_bound	iterator lower_bound(const Key &key)	first element not less than key	
+std::multimap	F	merge	void merge(container &source)	splice nodes from another container	
+std::multimap	F	size	size_type size() const	number of elements	
+std::multimap	F	swap	void swap(container &other)	exchange contents	
+std::multimap	F	upper_bound	iterator upper_bound(const Key &key)	first element greater than key	
+std::multiset	F	begin	iterator begin()	iterator to the first element	
+std::multiset	F	clear	void clear()	remove all elements	
+std::multiset	F	contains	bool contains(const Key &key) const	container has key	
+std::multiset	F	count	size_type count(const Key &key) const	number of elements with key	
+std::multiset	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::multiset	F	empty	bool empty() const	true if there are no elements	
+std::multiset	F	end	iterator end()	iterator past the last element	
+std::multiset	F	equal_range	pair<iterator, iterator> equal_range(const Key &key)	range of elements with key	
+std::multiset	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::multiset	F	extract	node_type extract(const Key &key)	unlink a node	
+std::multiset	F	find	iterator find(const Key &key)	element with key, or end()	
+std::multiset	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::multiset	F	lower_bound	iterator lower_bound(const Key &key)	first element not less than key	
+std::multiset	F	merge	void merge(container &source)	splice nodes from another container	
+std::multiset	F	size	size_type size() const	number of elements	
+std::multiset	F	swap	void swap(container &other)	exchange contents	
+std::multiset	F	upper_bound	iterator upper_bound(const Key &key)	first element greater than key	
+std::mutex	F	lock	void lock()	lock, blocking if necessary	
+std::mutex	F	try_lock	bool try_lock()	lock if available	
+std::mutex	F	unlock	void unlock()	unlock	
+std::nanoseconds	F	count	rep count() const	number of ticks	
+std::ofstream	F	clear	void clear()	clear the error state	
+std::ofstream	F	close	void close()	close the file	
+std::ofstream	F	eof	bool eof() const	end of file reached	
+std::ofstream	F	fail	bool fail() const	an error has occurred	
+std::ofstream	F	flush	ostream &flush()	flush output	
+std::ofstream	F	get	int get()	read one character	
+std::ofstream	F	good	bool good() const	no error has occurred	
+std::ofstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::ofstream	F	is_open	bool is_open() const	a file is open	
+std::ofstream	F	open	void open(const string &filename, ios_base::openmode mode)	open a file	
+std::ofstream	F	peek	int peek()	next character without extracting it	
+std::ofstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::ofstream	F	put	ostream &put(char ch)	write one character	
+std::ofstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::ofstream	F	width	streamsize width(streamsize w)	set field width	
+std::ofstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::optional	F	emplace	T &emplace(Args &&...args)	construct the contained value	
+std::optional	F	has_value	bool has_value() const	contains a value	
+std::optional	F	reset	void reset()	destroy the contained value	
+std::optional	F	value	T &value()	contained value, throws if empty	
+std::optional	F	value_or	T value_or(U &&default_value) const	contained value or default	
+std::ostream	F	clear	void clear()	clear the error state	
+std::ostream	F	eof	bool eof() const	end of file reached	
+std::ostream	F	fail	bool fail() const	an error has occurred	
+std::ostream	F	flush	ostream &flush()	flush output	
+std::ostream	F	get	int get()	read one character	
+std::ostream	F	good	bool good() const	no error has occurred	
+std::ostream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::ostream	F	peek	int peek()	next character without extracting it	
+std::ostream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::ostream	F	put	ostream &put(char ch)	write one character	
+std::ostream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::ostream	F	width	streamsize width(streamsize w)	set field width	
+std::ostream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::ostringstream	F	clear	void clear()	clear the error state	
+std::ostringstream	F	eof	bool eof() const	end of file reached	
+std::ostringstream	F	fail	bool fail() const	an error has occurred	
+std::ostringstream	F	flush	ostream &flush()	flush output	
+std::ostringstream	F	get	int get()	read one character	
+std::ostringstream	F	good	bool good() const	no error has occurred	
+std::ostringstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::ostringstream	F	peek	int peek()	next character without extracting it	
+std::ostringstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::ostringstream	F	put	ostream &put(char ch)	write one character	
+std::ostringstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::ostringstream	F	str	string str() const	contents as a string	
+std::ostringstream	F	width	streamsize width(streamsize w)	set field width	
+std::ostringstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::pair	V	first	T1 first	first element	
+std::pair	V	second	T2 second	second element	
+std::path	F	c_str	const char *c_str() const	path as a C string	
+std::path	F	extension	path extension() const	extension component	
+std::path	F	filename	path filename() const	file name component	
+std::path	F	parent_path	path parent_path() const	parent directory	
+std::path	F	replace_extension	path &replace_extension(const path &ext)	change the extension	
+std::path	F	stem	path stem() const	file name without extension	
+std::path	F	string	string string() const	path as a string	
+std::priority_queue	F	emplace	void emplace(Args &&...args)	construct an element in place	
+std::priority_queue	F	empty	bool empty() const	true if there are no elements	
+std::priority_queue	F	pop	void pop()	remove the next element	
+std::priority_queue	F	push	void push(const T &value)	insert an element	
+std::priority_queue	F	size	size_type size() const	number of elements	
+std::priority_queue	F	top	const_reference top() const	largest element	
+std::queue	F	back	reference back()	last element	
+std::queue	F	emplace	void emplace(Args &&...args)	construct an element in place	
+std::queue	F	empty	bool empty() const	true if there are no elements	
+std::queue	F	front	reference front()	first element	
+std::queue	F	pop	void pop()	remove the next element	
+std::queue	F	push	void push(const T &value)	insert an element	
+std::queue	F	size	size_type size() const	number of elements	
+std::recursive_mutex	F	lock	void lock()	lock, blocking if necessary	
+std::recursive_mutex	F	try_lock	bool try_lock()	lock if available	
+std::recursive_mutex	F	unlock	void unlock()	unlock	
+std::seconds	F	count	rep count() const	number of ticks	
+std::set	F	begin	iterator begin()	iterator to the first element	
+std::set	F	clear	void clear()	remove all elements	
+std::set	F	contains	bool contains(const Key &key) const	container has key	
+std::set	F	count	size_type count(const Key &key) const	number of elements with key	
+std::set	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::set	F	empty	bool empty() const	true if there are no elements	
+std::set	F	end	iterator end()	iterator past the last element	
+std::set	F	equal_range	pair<iterator, iterator> equal_range(const Key &key)	range of elements with key	
+std::set	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::set	F	extract	node_type extract(const Key &key)	unlink a node	
+std::set	F	find	iterator find(const Key &key)	element with key, or end()	
+std::set	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::set	F	lower_bound	iterator lower_bound(const Key &key)	first element not less than key	
+std::set	F	merge	void merge(container &source)	splice nodes from another container	
+std::set	F	size	size_type size() const	number of elements	
+std::set	F	swap	void swap(container &other)	exchange contents	
+std::set	F	upper_bound	iterator upper_bound(const Key &key)	first element greater than key	
+std::shared_mutex	F	lock	void lock()	lock, blocking if necessary	
+std::shared_mutex	F	try_lock	bool try_lock()	lock if available	
+std::shared_mutex	F	unlock	void unlock()	unlock	
+std::shared_ptr	F	get	T *get() const	stored pointer	
+std::shared_ptr	F	reset	void reset(T *ptr = nullptr)	replace the managed object	
+std::shared_ptr	F	swap	void swap(shared_ptr &other)	exchange managed objects	
+std::shared_ptr	F	use_count	long use_count() const	number of shared_ptr owners	
+std::span	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::span	F	back	reference back()	last element	
+std::span	F	begin	iterator begin()	iterator to the first element	
+std::span	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::span	F	cend	const_iterator cend() const	const iterator past the last element	
+std::span	F	clear	void clear()	remove all elements	
+std::span	F	data	T *data() const	pointer to the first element	
+std::span	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::span	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::span	F	empty	bool empty() const	true if there are no elements	
+std::span	F	end	iterator end()	iterator past the last element	
+std::span	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::span	F	first	span first(size_t count) const	first count elements	
+std::span	F	front	reference front()	first element	
+std::span	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::span	F	last	span last(size_t count) const	last count elements	
+std::span	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::span	F	pop_back	void pop_back()	remove the last element	
+std::span	F	push_back	void push_back(const T &value)	append an element	
+std::span	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::span	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::span	F	resize	void resize(size_type count)	change the number of elements	
+std::span	F	size	size_type size() const	number of elements	
+std::span	F	subspan	span subspan(size_t offset, size_t count = dynamic_extent) const	part of the span	
+std::span	F	swap	void swap(container &other)	exchange contents	
+std::stack	F	emplace	void emplace(Args &&...args)	construct an element in place	
+std::stack	F	empty	bool empty() const	true if there are no elements	
+std::stack	F	pop	void pop()	remove the next element	
+std::stack	F	push	void push(const T &value)	insert an element	
+std::stack	F	size	size_type size() const	number of elements	
+std::stack	F	top	reference top()	top element	
+std::steady_clock	F	now	time_point now()	current time	
+std::string	F	append	string &append(const string &str)	append characters	
+std::string	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::string	F	at	reference at(size_type pos)	element with bounds checking	
+std::string	F	back	reference back()	last element	
+std::string	F	begin	iterator begin()	iterator to the first element	
+std::string	F	c_str	const char *c_str() const	null-terminated character array	
+std::string	F	capacity	size_type capacity() const	number of elements that fit without reallocating	
+std::string	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::string	F	cend	const_iterator cend() const	const iterator past the last element	
+std::string	F	clear	void clear()	remove all elements	
+std::string	F	compare	int compare(const string &str) const	compare two strings	
+std::string	F	contains	bool contains(string_view sv) const	string contains sv	
+std::string	F	data	T *data()	pointer to the underlying array	
+std::string	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::string	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::string	F	empty	bool empty() const	true if there are no elements	
+std::string	F	end	iterator end()	iterator past the last element	
+std::string	F	ends_with	bool ends_with(string_view sv) const	string ends with sv	
+std::string	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::string	F	find	size_type find(const string &str, size_type pos = 0) const	first occurrence, or npos	
+std::string	F	find_first_not_of	size_type find_first_not_of(const string &chars, size_type pos = 0) const	first not in chars	
+std::string	F	find_first_of	size_type find_first_of(const string &chars, size_type pos = 0) const	first of any of chars	
+std::string	F	find_last_not_of	size_type find_last_not_of(const string &chars, size_type pos = npos) const	last not in chars	
+std::string	F	find_last_of	size_type find_last_of(const string &chars, size_type pos = npos) const	last of any of chars	
+std::string	F	front	reference front()	first element	
+std::string	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::string	F	length	size_type length() const	number of characters	
+std::string	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::string	F	npos	static const size_type npos = -1	not-found position	
+std::string	F	pop_back	void pop_back()	remove the last element	
+std::string	F	push_back	void push_back(const T &value)	append an element	
+std::string	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::string	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::string	F	replace	string &replace(size_type pos, size_type count, const string &str)	replace part of the string	
+std::string	F	reserve	void reserve(size_type new_cap)	reserve storage	
+std::string	F	resize	void resize(size_type count)	change the number of elements	
+std::string	F	rfind	size_type rfind(const string &str, size_type pos = npos) const	last occurrence, or npos	
+std::string	F	shrink_to_fit	void shrink_to_fit()	release unused capacity	
+std::string	F	size	size_type size() const	number of elements	
+std::string	F	starts_with	bool starts_with(string_view sv) const	string begins with sv	
+std::string	F	substr	string substr(size_type pos = 0, size_type count = npos) const	substring	
+std::string	F	swap	void swap(container &other)	exchange contents	
+std::string_view	F	append	string &append(const string &str)	append characters	
+std::string_view	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::string_view	F	back	reference back()	last element	
+std::string_view	F	begin	iterator begin()	iterator to the first element	
+std::string_view	F	c_str	const char *c_str() const	null-terminated character array	
+std::string_view	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::string_view	F	cend	const_iterator cend() const	const iterator past the last element	
+std::string_view	F	clear	void clear()	remove all elements	
+std::string_view	F	compare	int compare(const string &str) const	compare two strings	
+std::string_view	F	contains	bool contains(string_view sv) const	string contains sv	
+std::string_view	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::string_view	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::string_view	F	empty	bool empty() const	true if there are no elements	
+std::string_view	F	end	iterator end()	iterator past the last element	
+std::string_view	F	ends_with	bool ends_with(string_view sv) const	string ends with sv	
+std::string_view	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::string_view	F	find	size_type find(const string &str, size_type pos = 0) const	first occurrence, or npos	
+std::string_view	F	find_first_not_of	size_type find_first_not_of(const string &chars, size_type pos = 0) const	first not in chars	
+std::string_view	F	find_first_of	size_type find_first_of(const string &chars, size_type pos = 0) const	first of any of chars	
+std::string_view	F	find_last_not_of	size_type find_last_not_of(const string &chars, size_type pos = npos) const	last not in chars	
+std::string_view	F	find_last_of	size_type find_last_of(const string &chars, size_type pos = npos) const	last of any of chars	
+std::string_view	F	front	reference front()	first element	
+std::string_view	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::string_view	F	length	size_type length() const	number of characters	
+std::string_view	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::string_view	F	npos	static const size_type npos = -1	not-found position	
+std::string_view	F	pop_back	void pop_back()	remove the last element	
+std::string_view	F	push_back	void push_back(const T &value)	append an element	
+std::string_view	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::string_view	F	remove_prefix	void remove_prefix(size_type n)	drop the first n characters	
+std::string_view	F	remove_suffix	void remove_suffix(size_type n)	drop the last n characters	
+std::string_view	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::string_view	F	replace	string &replace(size_type pos, size_type count, const string &str)	replace part of the string	
+std::string_view	F	resize	void resize(size_type count)	change the number of elements	
+std::string_view	F	rfind	size_type rfind(const string &str, size_type pos = npos) const	last occurrence, or npos	
+std::string_view	F	size	size_type size() const	number of elements	
+std::string_view	F	starts_with	bool starts_with(string_view sv) const	string begins with sv	
+std::string_view	F	substr	string substr(size_type pos = 0, size_type count = npos) const	substring	
+std::string_view	F	swap	void swap(container &other)	exchange contents	
+std::stringstream	F	clear	void clear()	clear the error state	
+std::stringstream	F	eof	bool eof() const	end of file reached	
+std::stringstream	F	fail	bool fail() const	an error has occurred	
+std::stringstream	F	flush	ostream &flush()	flush output	
+std::stringstream	F	get	int get()	read one character	
+std::stringstream	F	good	bool good() const	no error has occurred	
+std::stringstream	F	ignore	istream &ignore(streamsize count = 1, int delim = EOF)	skip characters	
+std::stringstream	F	peek	int peek()	next character without extracting it	
+std::stringstream	F	precision	streamsize precision(streamsize prec)	set floating-point precision	
+std::stringstream	F	put	ostream &put(char ch)	write one character	
+std::stringstream	F	read	istream &read(char *s, streamsize count)	read characters	
+std::stringstream	F	str	string str() const	contents as a string	
+std::stringstream	F	width	streamsize width(streamsize w)	set field width	
+std::stringstream	F	write	ostream &write(const char *s, streamsize count)	write characters	
+std::system_clock	F	now	time_point now()	current time	
+std::this_thread	F	get_id	thread::id get_id()	id of the current thread <thread>	
+std::this_thread	F	sleep_for	void sleep_for(const chrono::duration<Rep, Period> &d)	block the current thread for a duration <thread>	
+std::this_thread	F	yield	void yield()	hint to reschedule <thread>	
+std::thread	F	detach	void detach()	let the thread run independently	
+std::thread	F	get_id	id get_id() const	thread id	
+std::thread	F	join	void join()	wait for the thread to finish	
+std::thread	F	joinable	bool joinable() const	thread can be joined	
+std::unique_lock	F	lock	void lock()	lock, blocking if necessary	
+std::unique_lock	F	try_lock	bool try_lock()	lock if available	
+std::unique_lock	F	unlock	void unlock()	unlock	
+std::unique_ptr	F	get	T *get() const	stored pointer	
+std::unique_ptr	F	release	T *release()	give up ownership and return the pointer	
+std::unique_ptr	F	reset	void reset(T *ptr = nullptr)	replace the managed object	
+std::unique_ptr	F	swap	void swap(unique_ptr &other)	exchange managed objects	
+std::unordered_map	F	at	T &at(const Key &key)	value for key with bounds checking	
+std::unordered_map	F	begin	iterator begin()	iterator to the first element	
+std::unordered_map	F	bucket_count	size_type bucket_count() const	number of buckets	
+std::unordered_map	F	clear	void clear()	remove all elements	
+std::unordered_map	F	contains	bool contains(const Key &key) const	container has key	
+std::unordered_map	F	count	size_type count(const Key &key) const	number of elements with key	
+std::unordered_map	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::unordered_map	F	empty	bool empty() const	true if there are no elements	
+std::unordered_map	F	end	iterator end()	iterator past the last element	
+std::unordered_map	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::unordered_map	F	extract	node_type extract(const Key &key)	unlink a node	
+std::unordered_map	F	find	iterator find(const Key &key)	element with key, or end()	
+std::unordered_map	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::unordered_map	F	insert_or_assign	pair<iterator, bool> insert_or_assign(const Key &k, M &&obj)	insert or replace the value	
+std::unordered_map	F	load_factor	float load_factor() const	average elements per bucket	
+std::unordered_map	F	merge	void merge(container &source)	splice nodes from another container	
+std::unordered_map	F	rehash	void rehash(size_type count)	set the number of buckets	
+std::unordered_map	F	reserve	void reserve(size_type count)	reserve buckets for count elements	
+std::unordered_map	F	size	size_type size() const	number of elements	
+std::unordered_map	F	swap	void swap(container &other)	exchange contents	
+std::unordered_map	F	try_emplace	pair<iterator, bool> try_emplace(const Key &k, Args &&...args)	insert if the key does not exist	
+std::unordered_multimap	F	begin	iterator begin()	iterator to the first element	
+std::unordered_multimap	F	bucket_count	size_type bucket_count() const	number of buckets	
+std::unordered_multimap	F	clear	void clear()	remove all elements	
+std::unordered_multimap	F	contains	bool contains(const Key &key) const	container has key	
+std::unordered_multimap	F	count	size_type count(const Key &key) const	number of elements with key	
+std::unordered_multimap	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::unordered_multimap	F	empty	bool empty() const	true if there are no elements	
+std::unordered_multimap	F	end	iterator end()	iterator past the last element	
+std::unordered_multimap	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::unordered_multimap	F	extract	node_type extract(const Key &key)	unlink a node	
+std::unordered_multimap	F	find	iterator find(const Key &key)	element with key, or end()	
+std::unordered_multimap	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::unordered_multimap	F	load_factor	float load_factor() const	average elements per bucket	
+std::unordered_multimap	F	merge	void merge(container &source)	splice nodes from another container	
+std::unordered_multimap	F	rehash	void rehash(size_type count)	set the number of buckets	
+std::unordered_multimap	F	reserve	void reserve(size_type count)	reserve buckets for count elements	
+std::unordered_multimap	F	size	size_type size() const	number of elements	
+std::unordered_multimap	F	swap	void swap(container &other)	exchange contents	
+std::unordered_set	F	begin	iterator begin()	iterator to the first element	
+std::unordered_set	F	bucket_count	size_type bucket_count() const	number of buckets	
+std::unordered_set	F	clear	void clear()	remove all elements	
+std::unordered_set	F	contains	bool contains(const Key &key) const	container has key	
+std::unordered_set	F	count	size_type count(const Key &key) const	number of elements with key	
+std::unordered_set	F	emplace	pair<iterator, bool> emplace(Args &&...args)	construct an element in place	
+std::unordered_set	F	empty	bool empty() const	true if there are no elements	
+std::unordered_set	F	end	iterator end()	iterator past the last element	
+std::unordered_set	F	erase	size_type erase(const Key &key)	remove elements with key	
+std::unordered_set	F	extract	node_type extract(const Key &key)	unlink a node	
+std::unordered_set	F	find	iterator find(const Key &key)	element with key, or end()	
+std::unordered_set	F	insert	pair<iterator, bool> insert(const value_type &value)	insert an element	
+std::unordered_set	F	load_factor	float load_factor() const	average elements per bucket	
+std::unordered_set	F	merge	void merge(container &source)	splice nodes from another container	
+std::unordered_set	F	rehash	void rehash(size_type count)	set the number of buckets	
+std::unordered_set	F	reserve	void reserve(size_type count)	reserve buckets for count elements	
+std::unordered_set	F	size	size_type size() const	number of elements	
+std::unordered_set	F	swap	void swap(container &other)	exchange contents	
+std::variant	F	index	size_t index() const	index of the active alternative	
+std::vector	F	assign	void assign(size_type count, const T &value)	replace the contents	
+std::vector	F	at	reference at(size_type pos)	element with bounds checking	
+std::vector	F	back	reference back()	last element	
+std::vector	F	begin	iterator begin()	iterator to the first element	
+std::vector	F	capacity	size_type capacity() const	number of elements that fit without reallocating	
+std::vector	F	cbegin	const_iterator cbegin() const	const iterator to the first element	
+std::vector	F	cend	const_iterator cend() const	const iterator past the last element	
+std::vector	F	clear	void clear()	remove all elements	
+std::vector	F	data	T *data()	pointer to the underlying array	
+std::vector	F	emplace	iterator emplace(const_iterator pos, Args &&...args)	construct an element before pos	
+std::vector	F	emplace_back	reference emplace_back(Args &&...args)	construct an element at the end	
+std::vector	F	empty	bool empty() const	true if there are no elements	
+std::vector	F	end	iterator end()	iterator past the last element	
+std::vector	F	erase	iterator erase(const_iterator pos)	remove the element at pos	
+std::vector	F	front	reference front()	first element	
+std::vector	F	insert	iterator insert(const_iterator pos, const T &value)	insert before pos	
+std::vector	F	max_size	size_type max_size() const	maximum possible number of elements	
+std::vector	F	pop_back	void pop_back()	remove the last element	
+std::vector	F	push_back	void push_back(const T &value)	append an element	
+std::vector	F	rbegin	reverse_iterator rbegin()	reverse iterator to the last element	
+std::vector	F	rend	reverse_iterator rend()	reverse iterator before the first element	
+std::vector	F	reserve	void reserve(size_type new_cap)	reserve storage	
+std::vector	F	resize	void resize(size_type count)	change the number of elements	
+std::vector	F	shrink_to_fit	void shrink_to_fit()	release unused capacity	
+std::vector	F	size	size_type size() const	number of elements	
+std::vector	F	swap	void swap(container &other)	exchange contents	

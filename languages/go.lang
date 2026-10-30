@@ -1,0 +1,31 @@
+id=go
+name=Go
+extensions=go
+comment=//
+block=/* */
+strings=" ' `
+keywords=break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var iota
+constants=true false nil
+types=bool byte complex64 complex128 error float32 float64 int int8 int16 int32 int64 rune string uint uint8 uint16 uint32 uint64 uintptr any make len cap append new panic recover
+indent_after={ ( [
+color=#30a7c2
+run=go run {file}
+lsp=gopls
+lsp.options={"usePlaceholders":true,"completeUnimported":true}
+install.lsp=go install golang.org/x/tools/gopls@latest
+install.debug=go install github.com/go-delve/delve/cmd/dlv@latest
+capitalized_types=yes
+multiline_backtick=yes
+snippet main=package main\n\nimport "fmt"\n\nfunc main() {\n\t$0\n}
+snippet func=func ${1:name}(${2}) ${3:error} {\n\t$0\n}
+snippet meth=func (${1:r} *${2:T}) ${3:name}(${4}) ${5:error} {\n\t$0\n}
+snippet for=for ${1:i} := 0; $1 < ${2:n}; $1++ {\n\t$0\n}
+snippet forr=for ${1:_}, ${2:v} := range ${3:xs} {\n\t$0\n}
+snippet if=if ${1:cond} {\n\t$0\n}
+snippet iferr=if err != nil {\n\treturn ${1:err}\n}
+snippet struct=type ${1:Name} struct {\n\t$0\n}
+snippet iface=type ${1:Name} interface {\n\t$0\n}
+snippet pf=fmt.Printf("${1:%v}\\n", ${2:x})
+snippet pl=fmt.Println(${1})
+snippet test=func Test${1:Name}(t *testing.T) {\n\t$0\n}
+snippet gof=go func() {\n\t$0\n}()

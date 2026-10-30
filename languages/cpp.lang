@@ -1,0 +1,38 @@
+id=cpp
+name=C++
+extensions=cc cpp cxx c++ hpp hh hxx ipp tpp inl
+comment=//
+block=/* */
+strings=" '
+keywords=auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while _Alignas _Alignof _Atomic _Generic _Noreturn _Static_assert _Thread_local alignas alignof static_assert thread_local typeof constexpr class namespace template typename public private protected virtual override final new delete this throw try catch using operator friend explicit noexcept static_cast dynamic_cast reinterpret_cast const_cast decltype mutable co_await co_return co_yield concept requires export import module
+constants=true false NULL nullptr
+types=void char short int long float double signed unsigned bool _Bool _Complex size_t ssize_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t wchar_t char16_t char32_t FILE va_list std string vector map unordered_map set unique_ptr shared_ptr auto
+indent_after={ ( [
+color=#4a7fd6
+build=c++ -std=c++20 -g -O0 -Wall -o {bin} {file}
+run={bin}
+debug=lldb
+lsp=clangd --background-index
+install.lsp=xcode-select --install
+install.debug=xcode-select --install
+lsp.options={"fallbackFlags":["-D_FORTIFY_SOURCE=0"]}
+headers=h hh hpp hxx
+at_words=keyword
+c_types=yes
+capitalized_types=yes
+preprocessor=yes
+snippet main=int main(int argc, char **argv) {\n\t$0\n\treturn 0;\n}
+snippet for=for (int ${1:i} = 0; $1 < ${2:n}; ++$1) {\n\t$0\n}
+snippet forr=for (${1:auto} &${2:x} : ${3:xs}) {\n\t$0\n}
+snippet while=while (${1:cond}) {\n\t$0\n}
+snippet if=if (${1:cond}) {\n\t$0\n}
+snippet ife=if (${1:cond}) {\n\t$2\n} else {\n\t$0\n}
+snippet class=class ${1:Name} {\npublic:\n\t$1();\n\t~$1();\n\nprivate:\n\t$0\n};
+snippet struct=struct ${1:Name} {\n\t$0\n};
+snippet ns=namespace ${1:name} {\n\n$0\n\n} // namespace $1
+snippet inc=#include <${1:iostream}>
+snippet cout=std::cout << ${1:x} << std::endl;
+snippet vec=std::vector<${1:int}> ${2:v};
+snippet lambda=[${1:&}](${2:auto x}) {\n\t$0\n}
+snippet try=try {\n\t$1\n} catch (const ${2:std::exception} &${3:e}) {\n\t$0\n}
+snippet uptr=auto ${1:p} = std::make_unique<${2:T}>(${3});

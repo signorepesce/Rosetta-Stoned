@@ -1,0 +1,12 @@
+id=fortran
+name=Fortran
+extensions=f f90 f95 f03 f08 for f77
+comment=!
+strings=" '
+keywords=program end module use implicit none integer real double precision complex logical character parameter dimension allocatable intent in out inout subroutine function call return if then else elseif endif do enddo while select case contains type interface print write read open close stop allocate deallocate pure elemental recursive result
+constants=.true. .false.
+color=#734f96
+build=gfortran -g -O0 -o {bin} {file}
+run={bin}
+debug=lldb
+case_insensitive=yes

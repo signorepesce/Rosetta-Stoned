@@ -1,0 +1,10 @@
+id=make
+name=Makefile
+extensions=mk mak make
+filenames=Makefile makefile GNUmakefile
+comment=#
+strings=" '
+keywords=ifeq ifneq ifdef ifndef else endif include define endef export override .PHONY
+color=#6d6d6d
+run=make -C {dir}
+dollar_vars=yes

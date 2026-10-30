@@ -1,0 +1,18 @@
+id=sql
+name=SQL
+extensions=sql ddl dml psql pgsql mysql sqlite
+comment=--
+block=/* */
+strings=' "
+keywords=select from where insert into values update set delete create table drop alter index on join left right inner outer full cross group by order having limit offset and or not null is in as distinct union all primary key foreign references default exists case when then else end begin commit rollback view with returning like between asc desc trigger procedure function declare
+types=int integer bigint smallint text varchar char boolean date timestamp real float double numeric decimal blob serial uuid json jsonb
+color=#e38c00
+run=sqlite3 :memory: < {file}
+lsp=sqls
+case_insensitive=yes
+snippet sel=SELECT ${1:*}\nFROM ${2:table}\nWHERE ${3:1 = 1};
+snippet ins=INSERT INTO ${1:table} (${2:columns})\nVALUES (${3:values});
+snippet upd=UPDATE ${1:table}\nSET ${2:column} = ${3:value}\nWHERE ${4:id = 1};
+snippet del=DELETE FROM ${1:table}\nWHERE ${2:id = 1};
+snippet ct=CREATE TABLE ${1:name} (\n\tid ${2:BIGINT} PRIMARY KEY,\n\t$0\n);
+snippet join=JOIN ${1:table} ${2:t} ON $2.${3:id} = ${4:other.id}

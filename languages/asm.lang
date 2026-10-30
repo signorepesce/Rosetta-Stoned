@@ -1,0 +1,13 @@
+id=asm
+name=Assembly
+extensions=s asm nasm S inc
+comment=; # //
+block=/* */
+strings=" '
+keywords=mov add sub mul div inc dec cmp jmp je jne jz jnz jg jl jge jle call ret push pop lea and or xor not shl shr nop int syscall ldr str ldp stp b bl blr br cbz cbnz adr adrp svc movz movk section global extern db dw dd dq resb resw equ times align .text .data .bss .globl .global .section .align .byte .word .quad .ascii .asciz
+types=rax rbx rcx rdx rsi rdi rbp rsp r8 r9 r10 r11 r12 r13 r14 r15 eax ebx ecx edx esi edi ebp esp x0 x1 x2 x3 x4 x5 x6 x7 x8 x16 x29 x30 sp lr pc w0 w1
+color=#6e4c13
+build=cc -g -o {bin} {file}
+run={bin}
+debug=lldb
+case_insensitive=yes

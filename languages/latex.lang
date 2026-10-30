@@ -1,0 +1,15 @@
+id=latex
+name=LaTeX
+extensions=tex sty cls ltx dtx
+comment=%
+color=#3d6117
+run=pdflatex -interaction=nonstopmode {file} && open {stem}.pdf
+lsp=texlab
+mode=latex
+snippet beg=\\begin{${1:env}}\n\t$0\n\\end{$1}
+snippet sec=\\section{${1:Title}}\n$0
+snippet item=\\begin{itemize}\n\t\\item $0\n\\end{itemize}
+snippet enum=\\begin{enumerate}\n\t\\item $0\n\\end{enumerate}
+snippet eq=\\begin{equation}\n\t$0\n\\end{equation}
+snippet fig=\\begin{figure}[${1:h}]\n\t\\centering\n\t\\includegraphics[width=${2:0.8}\\linewidth]{${3:file}}\n\t\\caption{${4:Caption}}\n\\end{figure}
+snippet frac=\\frac{${1}}{${2}}

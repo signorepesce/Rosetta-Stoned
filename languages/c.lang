@@ -1,0 +1,43 @@
+id=c
+name=C
+extensions=c h
+comment=//
+block=/* */
+strings=" '
+keywords=auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while _Alignas _Alignof _Atomic _Generic _Noreturn _Static_assert _Thread_local alignas alignof static_assert thread_local typeof constexpr
+constants=true false NULL nullptr
+types=void char short int long float double signed unsigned bool _Bool _Complex size_t ssize_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t wchar_t char16_t char32_t FILE va_list
+indent_after={ ( [
+color=#4a7fd6
+build=cc -std=gnu17 -g -O0 -Wall -o {bin} {file} -lm
+run={bin}
+debug=lldb
+lsp=clangd --background-index
+install.lsp=xcode-select --install
+install.debug=xcode-select --install
+lsp.options={"fallbackFlags":["-D_FORTIFY_SOURCE=0"]}
+headers=h hh hpp hxx
+at_words=keyword
+c_types=yes
+preprocessor=yes
+snippet main=int main(void)\n{\n\t$0\n\treturn 0;\n}
+snippet fn=${1:void} ${2:name}(${3:void})\n{\n\t$0\n}
+snippet for=for (int ${1:i} = 0; $1 < ${2:n}; $1++)\n{\n\t$0\n}
+snippet while=while (${1:cond})\n{\n\t$0\n}
+snippet do=do\n{\n\t$0\n} while (${1:cond});
+snippet if=if (${1:cond})\n{\n\t$0\n}
+snippet ife=if (${1:cond})\n{\n\t$2\n}\nelse\n{\n\t$0\n}
+snippet switch=switch (${1:expr})\n{\ncase ${2:0}:\n\t$0\n\tbreak;\ndefault:\n\tbreak;\n}
+snippet struct=struct ${1:Name}\n{\n\t$0\n};
+snippet union=union ${1:Name}\n{\n\t$0\n};
+snippet enum=enum ${1:Name}\n{\n\t$0\n};
+snippet typedef=typedef struct ${1:Name}\n{\n\t$0\n} $1;
+snippet tenum=typedef enum\n{\n\t$0\n} ${1:Name};
+snippet else=else\n{\n\t$0\n}
+snippet elif=else if (${1:cond})\n{\n\t$0\n}
+snippet case=case ${1:0}:\n\t$0\n\tbreak;
+snippet inc=#include <${1:stdio.h}>
+snippet incl=#include "${1:header.h}"
+snippet guard=#ifndef ${1:NAME_H}\n#define $1\n\n$0\n\n#endif
+snippet pf=printf("${1:%d}\\n", ${2:x});
+snippet malloc=${1:int} *${2:p} = malloc(${3:n} * sizeof *$2);

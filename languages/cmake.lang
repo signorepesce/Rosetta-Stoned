@@ -1,0 +1,12 @@
+id=cmake
+name=CMake
+extensions=cmake
+filenames=CMakeLists.txt
+comment=#
+strings="
+keywords=cmake_minimum_required project add_executable add_library target_link_libraries target_include_directories target_compile_options target_compile_definitions find_package include set option if elseif else endif foreach endforeach while endwhile function endfunction macro endmacro add_subdirectory install message list string file
+color=#da3434
+run=cmake -S {dir} -B {dir}/build && cmake --build {dir}/build
+lsp=neocmakelsp --stdio
+case_insensitive=yes
+dollar_vars=yes

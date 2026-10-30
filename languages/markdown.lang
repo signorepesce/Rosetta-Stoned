@@ -1,0 +1,12 @@
+id=markdown
+name=Markdown
+extensions=md markdown mdown mkd mdx
+mode=markdown
+color=#083fa1
+run=open {file}
+snippet link=[${1:text}](${2:url})
+snippet img=![${1:alt}](${2:url})
+snippet code=```${1:lang}\n$0\n```
+snippet table=| ${1:A} | ${2:B} |\n|---|---|\n| $0 |  |
+snippet todo=- [ ] ${1}
+snippet details=<details>\n<summary>${1:Summary}</summary>\n\n$0\n\n</details>
