@@ -1,0 +1,42 @@
+#pragma once
+#include "common.h"
+#include "term.h"
+enum { RS_IDLE, RS_RUNNING, RS_PAUSED };
+enum { DBG_NONE, DBG_LLDB, DBG_DAP };
+int run_start(const char *cmd, const char *cwd, int dbg, const char *title);
+void run_pause(void);
+void run_resume(void);
+int run_stop(void);
+int run_track(void);
+void run_set_proc_limit(int extra);
+size_t run_fixits(char *out, size_t cap);
+int run_proc_cap(void);
+void run_send(const char *s, size_t n);
+void run_debug_step(int kind);
+int run_state(void);
+int run_dbg(void);
+const char *run_title(void);
+int run_pid(void);
+int run_take_location(char *file, size_t cap, int *line, int *col);
+int run_take_exit(int *code);
+void con_append(const char *s, size_t n);
+void con_printf(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+void con_clear(void);
+uint64_t con_end(void);
+char *con_copy_from(uint64_t abs_from, size_t *n);
+Term *run_term(void);
+Term *lldb_term(void);
+Term *shell_term(void);
+void run_resize(int rows, int cols);
+int run_input(const char *s, size_t n);
+void con_note(const char *sgr, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+void lldb_printf(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+void lldb_prompt(void);
+void lldb_set_handler(void (*fn)(const char *line));
+int lldb_input(const char *s, size_t n);
+int run_pty_open(char *name, size_t cap);
+void run_pty_close(void);
+void shell_start(const char *cwd);
+void shell_stop(void);
+int shell_alive(void);
+void shell_input(const char *s, size_t n);
