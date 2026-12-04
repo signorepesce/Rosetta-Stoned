@@ -1,0 +1,91 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+B=.build A="Rosetta Stoned.app"
+W="-Werror -Wall -Wextra -Wpedantic -Wshadow -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wcast-qual -Wformat=2 -Wundef -Wvla -Wwrite-strings -Wimplicit-fallthrough -Wunreachable-code -Wcomma -Wno-missing-field-initializers -Wno-unused-parameter"
+F="-std=c11 -mcpu=apple-m1 -Isrc"
+HOT=" textbuf search wrap term lexer project structure words json "
+FW="-framework Cocoa -framework CoreText -framework CoreGraphics -framework ImageIO -framework CoreServices -lcompression"
+mkdir -p $B/o
+H=$(ls -t src/*.h | head -1)
+langs() {
+  if [ ! -f $B/langs.c ] || [ languages -nt $B/langs.c ] || [ -n "$(find languages -name '*.lang' -newer $B/langs.c | head -1)" ]; then
+    for f in languages/*.lang; do cat "$f"; echo; echo '%%'; done > $B/langs.txt
+    compression_tool -encode -a lzfse -i $B/langs.txt -o $B/langs.lz
+    { (cd $B && xxd -i -n langs_lz langs.lz); echo "const unsigned int langs_raw_len = $(wc -c < $B/langs.txt | tr -d ' ');"; } > $B/langs.c
+  fi
+  if [ ! -f $B/api.c ] || [ languages -nt $B/api.c ] || [ -n "$(find languages -name '*.api' -newer $B/api.c | head -1)" ]; then
+    for f in languages/*.api; do n=$(basename "$f" .api); echo "#$n"; cat "$f"; done > $B/api.txt
+    compression_tool -encode -a lzfse -i $B/api.txt -o $B/api.lz
+    { (cd $B && xxd -i -n api_lz api.lz); echo "const unsigned int api_raw_len = $(wc -c < $B/api.txt | tr -d ' ');"; } > $B/api.c
+  fi
+}
+app() {
+  langs
+  local pids=() objs=() s n o O
+  for s in src/*.c src/main_mac.m $B/langs.c $B/api.c; do
+    n=$(basename "${s%.*}"); [ "$s" = $B/api.c ] && n=apidata; o=$B/o/$n.o
+    objs+=($o)
+    [ -f $o ] && [ $o -nt "$s" ] && [ $o -nt $H ] && continue
+    case "$HOT" in *" $n "*) O=-O2;; *) O=-Os;; esac
+    if [ "${s##*.}" = m ]; then clang -fobjc-arc $O -mcpu=apple-m1 $W -Isrc -c "$s" -o $o & else clang $F $O $W -c "$s" -o $o & fi
+    pids+=($!)
+  done
+  for p in "${pids[@]}"; do wait $p; done
+  local eo=() o2
+  for o2 in "${objs[@]}"; do [ "$o2" = $B/o/main_mac.o ] || eo+=($o2); done
+  clang "${eo[@]}" -dynamiclib -install_name @rpath/RosettaEngine.dylib -o $B/RosettaEngine.dylib $FW -Wl,-dead_strip -Wl,-x
+  clang $B/o/main_mac.o -o $B/rosetta -framework Cocoa -framework CoreServices -Wl,-dead_strip -Wl,-x
+  mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources" "$A/Contents/Frameworks"
+  cp $B/rosetta "$A/Contents/MacOS/Rosetta Stoned"
+  cp $B/RosettaEngine.dylib "$A/Contents/Frameworks/RosettaEngine.dylib"
+  if [ ! -f $B/RosettaStoned.icns ] || [ logo.png -nt $B/RosettaStoned.icns ]; then
+    rm -rf $B/icon.iconset && mkdir -p $B/icon.iconset
+    for z in 16:16x16 32:16x16@2x 64:32x32@2x 128:128x128 256:128x128@2x; do
+      sips -z ${z%%:*} ${z%%:*} logo.png --out $B/icon.iconset/icon_${z#*:}.png >/dev/null
+    done
+    iconutil -c icns $B/icon.iconset -o $B/RosettaStoned.icns
+  fi
+  cp $B/RosettaStoned.icns "$A/Contents/Resources/"
+  cat > "$A/Contents/Info.plist" <<P
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Rosetta Stoned</string>
+<key>CFBundleDisplayName</key><string>Rosetta Stoned</string>
+<key>CFBundleIdentifier</key><string>com.akatt.rosettastoned</string>
+<key>CFBundleExecutable</key><string>Rosetta Stoned</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleIconFile</key><string>RosettaStoned</string>
+<key>LSMinimumSystemVersion</key><string>11.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Any File or Folder</string>
+<key>CFBundleTypeRole</key><string>Editor</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+<key>LSItemContentTypes</key><array><string>public.item</string><string>public.folder</string></array>
+</dict></array>
+</dict></plist>
+P
+  codesign --force --sign - "$A/Contents/Frameworks/RosettaEngine.dylib" >/dev/null 2>&1 || true
+  codesign --force --sign - "$A" >/dev/null 2>&1 || true
+  echo "$A $(du -sk "$A" | cut -f1) KB · engine $(( $(stat -f %z $B/RosettaEngine.dylib) / 1024 )) KB"
+}
+tests() {
+  langs
+  clang $F -O2 ${W/-Wmissing-prototypes/} tests/test_textbuf.c src/textbuf.c src/lang.c src/lexer.c $B/langs.c -framework CoreFoundation -lcompression -o $B/test_textbuf
+  clang $F -O2 ${W/-Wmissing-prototypes/} tests/test_lang.c src/lang.c src/lexer.c $B/langs.c -lcompression -o $B/test_lang
+  clang $F -O2 ${W/-Wmissing-prototypes/} tests/test_term.c src/term.c -o $B/test_term
+  $B/test_textbuf && $B/test_lang && $B/test_term
+}
+case "${1:-app}" in
+  app) app ;;
+  run) app && open "$A" ;;
+  test) tests ;;
+  selftest) app && $B/rosetta --selftest $B/selftest $B/selftest.png ;;
+  bench) app && { [ -f $B/huge.c ] || python3 tests/gen_huge.py $B/huge.c 10000000; } && $B/rosetta --bench $B/huge.c . ;;
+  clean) rm -rf $B "$A" ;;
+  *) echo "./build [app|run|test|selftest|bench|clean]"; exit 1 ;;
+esac
